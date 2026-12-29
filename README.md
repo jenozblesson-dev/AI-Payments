@@ -2,6 +2,8 @@
 
 **A payments app for a pensions and investments company. It checks every payment before it goes to the bank, and matches the bank's file with the company's own record each morning. An AI model reads and explains, and a person releases the money.**
 
+Part of [my portfolio](https://jenozblesson-dev.github.io/#payments) of AML and AI projects.
+
 ![The home page of the Payments Manager, with the most urgent payment first](screenshots/home-page.png)
 
 > This is a personal project. The company, Fernhaven Wealth, its clients and its bank are made up. No real money moves. The AI makes mistakes, so check what it suggests. It is not financial or legal advice.
