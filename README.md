@@ -62,12 +62,14 @@ You need Windows, Python 3.13 and [Ollama](https://ollama.com/).
 1. Download this repository.
 2. Get the AI model: `ollama pull gemma4:e4b`. This is a download of several gigabytes.
 3. In the folder `App/Programs`, run `python -m venv .venv` and then `.venv\Scripts\pip install -r requirements.txt`.
-4. Double-click `Start payments.bat`. It also opens the practice bank in a small window, so keep that open. On the first start, one button creates the made-up accounts and shows their passwords once.
+4. Double-click `Start payments.bat`. It also starts the practice bank in a second window, which you find in the taskbar. Keep both windows open. On the first start, one button creates the made-up accounts and shows their passwords once. Note the one for `payments`.
 5. Sign in as `payments`. Open "Today's list", press "Close a list now", and then "Release". After a few seconds, reload the page to see the bank's answer.
 
 **To pay money in,** open `http://127.0.0.1:8016` and use the client number `FW2001`. The app books it by itself and shows it under "Done by the AI". Leave the number out, and it waits for a decision under "Money in".
 
 **To see the matching of a whole day,** open "Tests" and press "Make a test copy". Move its clock to 4 January at 13:05, release the list, and then move it to 5 January at 08:30. The result is under "Matching".
+
+**To stop,** close both windows.
 
 ## Sources and licence
 
