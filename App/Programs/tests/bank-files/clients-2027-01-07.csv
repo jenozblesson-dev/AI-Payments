@@ -1,0 +1,6 @@
+Line,Date,In or out,Pounds,Name of the other side,Sort code,Account number,Reference,Text from the bank
+OPENING,2027-01-07,,22345.50,CLIENTS,,,,
+BL-C-270107-01,2027-01-07,Out,6000.00,Colin Strathdee,ZZ-00-04,10118785,FERNHAVEN P-0010,
+BL-C-270107-02,2027-01-07,In,10.00,Fund managers settlement,ZZ-00-07,40000001,FUND NET 0601,
+BL-C-270107-03,2027-01-07,In,500.00,D ODUYA,ZZ-00-05,60000002,FW1002 ISA,
+CLOSING,2027-01-07,,16855.50,CLIENTS,,,,

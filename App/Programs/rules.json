@@ -1,0 +1,769 @@
+{
+ "tool": "7 Payments and matching",
+ "rules_version": "payments-1.6",
+ "documents": {
+  "02": "9",
+  "05": "7",
+  "07": "6",
+  "11": "4",
+  "13": "8",
+  "16": "10",
+  "18": "6",
+  "23": "1",
+  "27": "Draft 1"
+ },
+ "rules": {
+  "list_closes": {
+   "what": "The list of the day closes at",
+   "unit": "time",
+   "counts_by": "the day of the list",
+   "may_change": "yes",
+   "weaker_when": null,
+   "values": [
+    {
+     "from": null,
+     "value": "13:00"
+    }
+   ],
+   "cites": [
+    {
+     "document": "11",
+     "section": "How long it takes",
+     "line": "Payments sends one list a day. It closes at 13:00."
+    },
+    {
+     "document": "11",
+     "section": "How long it takes",
+     "line": "This works only if the request is approved before 13:00."
+    },
+    {
+     "document": "27",
+     "section": "Sending payments",
+     "line": "There is one list on each working day. It closes at 13:00."
+    }
+   ]
+  },
+  "head_finance_told": {
+   "what": "When nobody released the list, the Head of Finance is told at, and can release it",
+   "unit": "time",
+   "counts_by": "the day of the list",
+   "may_change": "yes",
+   "weaker_when": null,
+   "values": [
+    {
+     "from": null,
+     "value": "14:30"
+    }
+   ],
+   "cites": [
+    {
+     "document": "Project rules",
+     "section": "The day of a list",
+     "line": "| 14:30 | If it is not released, the Head of Finance is told and can release it |"
+    }
+   ]
+  },
+  "list_released_by": {
+   "what": "The bank takes the list of the day until",
+   "unit": "time",
+   "counts_by": "the day of the list",
+   "may_change": "yes",
+   "weaker_when": null,
+   "values": [
+    {
+     "from": null,
+     "value": "15:30"
+    }
+   ],
+   "cites": [
+    {
+     "document": "27",
+     "section": "Sending payments",
+     "line": "The Payments Manager releases the list before 15:30."
+    },
+    {
+     "document": "Project rules",
+     "section": "The day of a list",
+     "line": "| 15:30 | The bank's last time for today."
+    }
+   ]
+  },
+  "second_approval_above": {
+   "what": "Above this amount a withdrawal needs a second approval",
+   "unit": "pounds",
+   "counts_by": "the day on which the client asked",
+   "may_change": "yes",
+   "weaker_when": "higher",
+   "values": [
+    {
+     "from": null,
+     "value": 50000
+    },
+    {
+     "from": "2026-12-01",
+     "value": 25000
+    }
+   ],
+   "cites": [
+    {
+     "document": "23",
+     "section": "Decisions",
+     "line": "From 1 December 2026, every withdrawal above 25,000 pounds needs a second approval."
+    },
+    {
+     "document": "11",
+     "section": "Approval limits",
+     "line": "Above 50,000 pounds | Customer Services team leader, then a second approval from the Payments Manager"
+    },
+    {
+     "document": "27",
+     "section": "Sending payments",
+     "line": "Several payments of one client within 5 working days that are together above 25,000 pounds are looked at by the Payments Manager."
+    }
+   ]
+  },
+  "compensation_leader_up_to": {
+   "what": "The team leader approves compensation up to",
+   "unit": "pounds",
+   "counts_by": "the day of the approval",
+   "may_change": "yes",
+   "weaker_when": "higher",
+   "values": [
+    {
+     "from": null,
+     "value": 250
+    }
+   ],
+   "cites": [
+    {
+     "document": "13",
+     "section": "Who can offer money",
+     "line": "Up to 250 pounds | Customer Services team leader"
+    }
+   ]
+  },
+  "compensation_head_up_to": {
+   "what": "The Head of Customer Services approves compensation up to",
+   "unit": "pounds",
+   "counts_by": "the day of the approval",
+   "may_change": "yes",
+   "weaker_when": "higher",
+   "values": [
+    {
+     "from": null,
+     "value": 2500
+    }
+   ],
+   "cites": [
+    {
+     "document": "13",
+     "section": "Who can offer money",
+     "line": "251 to 2,500 pounds | Head of Customer Services"
+    },
+    {
+     "document": "13",
+     "section": "Who can offer money",
+     "line": "More than 2,500 pounds | Head of Customer Services and Head of Compliance together"
+    }
+   ]
+  },
+  "own_second_approval_above": {
+   "what": "Above this amount our own payments need both approvals",
+   "unit": "pounds",
+   "counts_by": "the day on which the tool prepared it",
+   "may_change": "yes",
+   "weaker_when": "higher",
+   "values": [
+    {
+     "from": null,
+     "value": 25000
+    }
+   ],
+   "cites": [
+    {
+     "document": "27",
+     "section": "Our own payments",
+     "line": "Above 25,000 pounds, the Payments Manager and the Head of Finance must both approve."
+    }
+   ]
+  },
+  "split_days": {
+   "what": "Payments of one client are added up over",
+   "unit": "working days",
+   "counts_by": "the day of the last approval",
+   "may_change": "yes",
+   "weaker_when": "lower",
+   "values": [
+    {
+     "from": null,
+     "value": 5
+    }
+   ],
+   "cites": [
+    {
+     "document": "27",
+     "section": "Sending payments",
+     "line": "Several payments of one client within 5 working days that are together above 25,000 pounds are looked at by the Payments Manager."
+    }
+   ]
+  },
+  "same_payment_days": {
+   "what": "The same amount to the same account is unusual within",
+   "unit": "working days",
+   "counts_by": "the day of the last approval",
+   "may_change": "yes",
+   "weaker_when": "lower",
+   "values": [
+    {
+     "from": null,
+     "value": 5
+    }
+   ],
+   "cites": [
+    {
+     "document": "Project rules",
+     "section": "The 7 payment checks",
+     "line": "The same amount goes to the same bank account as another payment in the last 5 working days."
+    }
+   ]
+  },
+  "days_without_file": {
+   "what": "The list can go without the bank's file for",
+   "unit": "working days",
+   "counts_by": "the day of the list",
+   "may_change": "yes",
+   "weaker_when": "higher",
+   "values": [
+    {
+     "from": null,
+     "value": 1
+    }
+   ],
+   "cites": [
+    {
+     "document": "Project rules",
+     "section": "The day of a list",
+     "line": "the Payments Manager can go on for one working day. On the second day nothing is sent."
+    }
+   ]
+  },
+  "not_at_bank_yet": {
+   "what": "A payment that the bank does not show yet has time for",
+   "unit": "working days",
+   "counts_by": "the day of sending",
+   "may_change": "yes",
+   "weaker_when": "higher",
+   "values": [
+    {
+     "from": null,
+     "value": 1
+    }
+   ],
+   "cites": [
+    {
+     "document": "Project rules",
+     "section": "The 11 kinds of difference",
+     "line": "| We sent it, the bank does not show it yet | Waits one working day | Payments, on the second working day |"
+    }
+   ]
+  },
+  "wrong_account_waits": {
+   "what": "Before Fernhaven pays the client first, we wait for the bank for",
+   "unit": "working days",
+   "counts_by": "the day on which the difference was found",
+   "may_change": "yes",
+   "weaker_when": null,
+   "values": [
+    {
+     "from": null,
+     "value": 5
+    }
+   ],
+   "cites": [
+    {
+     "document": "Project rules",
+     "section": "The 11 kinds of difference",
+     "line": "If it is not back after 5 working days, the Head of Finance decides if Fernhaven pays the client first."
+    }
+   ]
+  },
+  "difference_to_head": {
+   "what": "The Head of Compliance sees a difference that is open for more than",
+   "unit": "working days",
+   "counts_by": "the day on which the difference was found",
+   "may_change": "yes",
+   "weaker_when": "higher",
+   "values": [
+    {
+     "from": null,
+     "value": 5
+    }
+   ],
+   "cites": [
+    {
+     "document": "27",
+     "section": "Matching with the bank",
+     "line": "A difference that is open for more than 5 working days goes to the Head of Compliance."
+    }
+   ]
+  },
+  "return_unknown": {
+   "what": "Money that nobody recognises goes back after",
+   "unit": "working days",
+   "counts_by": "the day on which the money arrived",
+   "may_change": "yes",
+   "weaker_when": null,
+   "values": [
+    {
+     "from": null,
+     "value": 10
+    }
+   ],
+   "cites": [
+    {
+     "document": "27",
+     "section": "Money that comes in",
+     "line": "If nobody recognises money after 10 working days, we send it back."
+    },
+    {
+     "document": "27",
+     "section": "Our own payments",
+     "line": "| Money sent back to an unknown sender | After 10 working days | Payments Manager |"
+    }
+   ]
+  },
+  "tax_month_begins": {
+   "what": "A tax month begins on this day of the month",
+   "unit": "day of the month",
+   "counts_by": "the first day of the tax month",
+   "may_change": "yes",
+   "weaker_when": null,
+   "values": [
+    {
+     "from": null,
+     "value": 6
+    }
+   ],
+   "cites": [
+    {
+     "document": "27",
+     "section": "Our own payments",
+     "line": "Prepared on the first working day after the 5th."
+    }
+   ],
+   "gives": "The tax month ends on the day before: 6 less 1 is the 5th"
+  },
+  "hmrc_by": {
+   "what": "HMRC must have the tax by this day of the month, or by the last working day before",
+   "unit": "day of the month",
+   "counts_by": "the first day of the tax month",
+   "may_change": "yes",
+   "weaker_when": null,
+   "values": [
+    {
+     "from": null,
+     "value": 22
+    }
+   ],
+   "cites": [
+    {
+     "document": "27",
+     "section": "Our own payments",
+     "line": "HMRC must have it by the 22nd, or by the last working day before"
+    }
+   ]
+  },
+  "relief_share": {
+   "what": "Tax relief is one part in this many of what the client paid",
+   "unit": "part",
+   "counts_by": "the first day of the tax month",
+   "may_change": "yes",
+   "weaker_when": null,
+   "values": [
+    {
+     "from": null,
+     "value": 4
+    }
+   ],
+   "cites": [
+    {
+     "document": "05",
+     "section": "Paying in",
+     "line": "A client pays 80 pounds and 100 pounds goes"
+    },
+    {
+     "document": "Project rules",
+     "section": "Our own payments",
+     "line": "one quarter of each payment"
+    }
+   ],
+   "gives": "80 pounds from the client and one quarter of it, 20 pounds, are 100 pounds"
+  },
+  "relief_claim_from": {
+   "what": "The smallest claim for tax relief",
+   "unit": "pounds",
+   "counts_by": "the first day of the tax month",
+   "may_change": "yes",
+   "weaker_when": null,
+   "values": [
+    {
+     "from": null,
+     "value": 50
+    }
+   ],
+   "cites": [
+    {
+     "document": "Project rules",
+     "section": "Our own payments",
+     "line": "pays none below 50 pounds"
+    }
+   ]
+  },
+  "keep_years": {
+   "what": "Payment records are kept after the client left for",
+   "unit": "years",
+   "counts_by": "the day on which the client left",
+   "may_change": "yes",
+   "weaker_when": null,
+   "values": [
+    {
+     "from": null,
+     "value": 5
+    }
+   ],
+   "cites": [
+    {
+     "document": "18",
+     "section": "How long we keep data",
+     "line": "Client checks and payment records | 5 years after the client leaves"
+    }
+   ]
+  },
+  "bank_holidays_england": {
+   "what": "The bank holidays in England, one list for each year, from https://www.gov.uk/bank-holidays. An empty entry means: not known yet",
+   "unit": "list of days",
+   "counts_by": "the day itself",
+   "may_change": "yes",
+   "weaker_when": null,
+   "values": [
+    {
+     "from": null,
+     "value": null
+    },
+    {
+     "from": "2026-01-01",
+     "value": [
+      "2026-01-01",
+      "2026-04-03",
+      "2026-04-06",
+      "2026-05-04",
+      "2026-05-25",
+      "2026-08-31",
+      "2026-12-25",
+      "2026-12-28"
+     ]
+    },
+    {
+     "from": "2027-01-01",
+     "value": [
+      "2027-01-01",
+      "2027-03-26",
+      "2027-03-29",
+      "2027-05-03",
+      "2027-05-31",
+      "2027-08-30",
+      "2027-12-27",
+      "2027-12-28"
+     ]
+    },
+    {
+     "from": "2028-01-01",
+     "value": [
+      "2028-01-03",
+      "2028-04-14",
+      "2028-04-17",
+      "2028-05-01",
+      "2028-05-29",
+      "2028-08-28",
+      "2028-12-25",
+      "2028-12-26"
+     ]
+    },
+    {
+     "from": "2029-01-01",
+     "value": [
+      "2029-01-01",
+      "2029-03-30",
+      "2029-04-02",
+      "2029-05-07",
+      "2029-05-28",
+      "2029-08-27",
+      "2029-12-25",
+      "2029-12-26"
+     ]
+    },
+    {
+     "from": "2030-01-01",
+     "value": null
+    }
+   ],
+   "cites": [
+    {
+     "document": "Project rules",
+     "section": "The rules file and the texts file",
+     "line": "The list has the days in England until the end of 2029"
+    }
+   ]
+  },
+  "holidays_told_before": {
+   "what": "The Payments Manager is told this long before the list of bank holidays ends",
+   "unit": "months",
+   "counts_by": "the day on which the line is shown",
+   "may_change": "yes",
+   "weaker_when": null,
+   "values": [
+    {
+     "from": null,
+     "value": 6
+    }
+   ],
+   "cites": [
+    {
+     "document": "Project rules",
+     "section": "The rules file and the texts file",
+     "line": "From 6 months before its end, `payments` has a line under \"Needs you\" each day, until the next year is there"
+    }
+   ]
+  },
+  "mlro_extension": {
+   "what": "Extension of the Money Laundering Reporting Officer",
+   "unit": "extension",
+   "counts_by": "the day on which the text is shown",
+   "may_change": "yes",
+   "weaker_when": null,
+   "values": [
+    {
+     "from": null,
+     "value": "4310"
+    }
+   ],
+   "cites": [
+    {
+     "document": "02",
+     "section": "People",
+     "line": "Money Laundering Reporting Officer (MLRO) | Tobias Wren | 4310"
+    },
+    {
+     "document": "02",
+     "section": "Who to ask",
+     "line": "Extension 4310."
+    },
+    {
+     "document": "27",
+     "section": "Money that comes in",
+     "line": "Phone the Money Laundering Reporting Officer on extension 4310 (document 16)."
+    }
+   ]
+  },
+  "book_alone_up_to": {
+   "what": "Money is booked without a person up to",
+   "unit": "pounds",
+   "counts_by": "the day on which the money arrived",
+   "may_change": "never",
+   "weaker_when": "higher",
+   "values": [
+    {
+     "from": null,
+     "value": 25000
+    }
+   ],
+   "cites": [
+    {
+     "document": "27",
+     "section": "Money that comes in",
+     "line": "the amount is up to 25,000 pounds"
+    },
+    {
+     "document": "18",
+     "section": "Using AI tools",
+     "line": "the amount is up to 25,000 pounds"
+    }
+   ]
+  },
+  "book_alone_same_days": {
+   "what": "Money is not booked alone when the same sender sent the same amount within",
+   "unit": "working days",
+   "counts_by": "the day on which the money arrived",
+   "may_change": "never",
+   "weaker_when": "lower",
+   "values": [
+    {
+     "from": null,
+     "value": 5
+    }
+   ],
+   "cites": [
+    {
+     "document": "Project rules",
+     "section": "Money that comes in",
+     "line": "The same sender did not send the same amount in the last 5 working days"
+    }
+   ]
+  },
+  "second_check_every": {
+   "what": "After the first line that was booked alone, one line in this many gets a second check",
+   "unit": "bookings",
+   "counts_by": "the day of the booking",
+   "may_change": "never",
+   "weaker_when": "higher",
+   "values": [
+    {
+     "from": null,
+     "value": 5
+    }
+   ],
+   "cites": [
+    {
+     "document": "Project rules",
+     "section": "What runs alone, and what needs a person",
+     "line": "The first line that the tool booked alone, and then every fifth one, gets a second check"
+    }
+   ]
+  },
+  "second_check_within": {
+   "what": "A second check has time for",
+   "unit": "working days",
+   "counts_by": "the day of the booking",
+   "may_change": "never",
+   "weaker_when": "higher",
+   "values": [
+    {
+     "from": null,
+     "value": 2
+    }
+   ],
+   "cites": [
+    {
+     "document": "Project rules",
+     "section": "What runs alone, and what needs a person",
+     "line": "gets a second check by the Payments Manager within 2 working days"
+    }
+   ]
+  },
+  "approvers": {
+   "what": "Who approves what",
+   "unit": "jobs",
+   "counts_by": "the day of the click",
+   "may_change": "never",
+   "weaker_when": null,
+   "values": [
+    {
+     "from": null,
+     "value": {
+      "withdrawal, first": [
+       "Customer Services team leader",
+       "Head of Customer Services"
+      ],
+      "withdrawal, second": [
+       "Payments Manager"
+      ],
+      "compensation, small": [
+       "Customer Services team leader",
+       "Head of Customer Services"
+      ],
+      "compensation, middle": [
+       "Head of Customer Services"
+      ],
+      "compensation, large": [
+       "Head of Customer Services",
+       "Head of Compliance"
+      ],
+      "Charges to Fernhaven": [
+       "Payments Manager"
+      ],
+      "Tax for HMRC": [
+       "Payments Manager"
+      ],
+      "Sent back to an unknown sender": [
+       "Payments Manager"
+      ],
+      "Top-up of clients' money": [
+       "Head of Finance"
+      ],
+      "Taking back a top-up": [
+       "Payments Manager",
+       "Head of Finance"
+      ],
+      "our own, large": [
+       "Payments Manager",
+       "Head of Finance"
+      ]
+     }
+    }
+   ],
+   "cites": [
+    {
+     "document": "11",
+     "section": "Approval limits",
+     "line": "Customer Services team leader, then a second approval from the Payments Manager"
+    },
+    {
+     "document": "13",
+     "section": "Who can offer money",
+     "line": "Head of Customer Services and Head of Compliance together"
+    },
+    {
+     "document": "27",
+     "section": "Our own payments",
+     "line": "| Taking this money back | When it is not needed any more | Payments Manager and Head of Finance |"
+    }
+   ]
+  },
+  "released_by": {
+   "what": "Who releases the list, first and in the place of the first",
+   "unit": "jobs",
+   "counts_by": "the day of the click",
+   "may_change": "never",
+   "weaker_when": null,
+   "values": [
+    {
+     "from": null,
+     "value": [
+      "Payments Manager",
+      "Head of Finance"
+     ]
+    }
+   ],
+   "cites": [
+    {
+     "document": "27",
+     "section": "Sending payments",
+     "line": "If the Payments Manager is away, the Head of Finance does it."
+    }
+   ]
+  },
+  "started_again_by": {
+   "what": "Who switches sending on again, together",
+   "unit": "jobs",
+   "counts_by": "the day of the click",
+   "may_change": "never",
+   "weaker_when": null,
+   "values": [
+    {
+     "from": null,
+     "value": [
+      "Payments Manager",
+      "Head of Finance"
+     ]
+    }
+   ],
+   "cites": [
+    {
+     "document": "27",
+     "section": "Matching with the bank",
+     "line": "The Payments Manager and the Head of Finance together start them again."
+    }
+   ]
+  }
+ }
+}

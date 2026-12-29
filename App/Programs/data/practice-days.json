@@ -1,0 +1,14 @@
+[
+ {"at": "2027-01-04 09:20", "what": "Approved", "client": "FW2001", "before tax": "2500.00", "approvals": [["teamleader", "Customer Services team leader", "2027-01-04 09:20"]]},
+ {"at": "2027-01-04 09:45", "what": "Approved", "client": "FW2003", "before tax": "30000.00", "approvals": [["teamleader", "Customer Services team leader", "2026-12-15 10:00"], ["payments", "Payments Manager", "2027-01-04 09:45"]]},
+ {"at": "2027-01-04 10:15", "what": "Charges", "pounds": "2456.74"},
+ {"at": "2027-01-04 11:00", "what": "Approved", "client": "FW1021", "before tax": "4000.00", "approvals": [["teamleader", "Customer Services team leader", "2027-01-04 11:00"]], "same-day": true},
+ {"at": "2027-01-04 11:30", "what": "Approved", "client": "FW1009", "before tax": "10000.00", "approvals": [["teamleader", "Customer Services team leader", "2027-01-04 11:30"]], "tax": "1952.67"},
+ {"at": "2027-01-05 09:15", "what": "Approved", "client": "FW1004", "before tax": "25000.00", "approvals": [["teamleader", "Customer Services team leader", "2027-01-05 09:15"]]},
+ {"at": "2027-01-05 09:30", "what": "Compensation", "complaint": "CMP-0001", "client": "FW1001", "pounds": "100.00", "approvals": [["teamleader", "Customer Services team leader", "2027-01-05 09:30"]]},
+ {"at": "2027-01-05 09:40", "what": "Approved", "client": "FW1018", "before tax": "3100.00", "approvals": [["teamleader", "Customer Services team leader", "2027-01-05 09:40"]], "kind": "Missing part of a withdrawal"},
+ {"at": "2027-01-05 10:05", "what": "Approved", "client": "FW2002", "before tax": "1500.00", "approvals": [["teamleader", "Customer Services team leader", "2027-01-05 10:05"]], "tax": "225.00"},
+ {"at": "2027-01-05 10:30", "what": "Approved", "client": "FW1015", "before tax": "3000.00", "approvals": [["teamleader", "Customer Services team leader", "2027-01-05 10:30"]]},
+ {"at": "2027-01-06 09:30", "what": "Approved", "client": "FW1006", "before tax": "15000.00", "approvals": [["teamleader", "Customer Services team leader", "2027-01-06 09:30"]]},
+ {"at": "2027-01-06 10:10", "what": "Approved", "client": "FW1017", "before tax": "6000.00", "approvals": [["teamleader", "Customer Services team leader", "2027-01-06 10:10"]]}
+]

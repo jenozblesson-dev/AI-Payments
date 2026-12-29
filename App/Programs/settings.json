@@ -1,0 +1,23 @@
+{
+ "what": "Technical settings. The builder changes them. The rules of the company are in rules.json",
+ "matching_time": "08:00",
+ "bank_file_time": "07:00",
+ "core_admin_file_time": "23:59",
+ "minutes_for_an_answer": 15,
+ "minutes_for_a_name_check": 1,
+ "seconds_for_a_refused_file": 2,
+ "practice_functions": "on",
+ "practice_functions_why": "for a demo: made-up money of a client arrives on the same day, and a list closes and goes to the bank at any hour.",
+ "core_admin_address": "http://127.0.0.1:8005",
+ "joinings": {
+  "why": "stand-in or real. The real tool is used only when its joined test has passed",
+  "core_admin": "stand-in",
+  "complaints_agent": "stand-in",
+  "crm": "stand-in"
+ },
+ "until_the_crm_is_here": {
+  "why": "The AI model is named in the CRM's settings.json. These two values count only until that file is on this computer",
+  "model": "gemma4:e4b",
+  "address": "http://127.0.0.1:11434"
+ }
+}

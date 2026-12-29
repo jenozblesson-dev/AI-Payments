@@ -1,0 +1,4 @@
+Line,Date,In or out,Pounds,Name of the other side,Sort code,Account number,Reference,Text from the bank
+OPENING,2027-01-06,,52381.74,FERNHAVEN,,,,
+BL-F-270106-01,2027-01-06,Out,3100.00,Fernhaven clients' money,ZZ-00-09,20000001,FERNHAVEN F-0004,
+CLOSING,2027-01-06,,49281.74,FERNHAVEN,,,,

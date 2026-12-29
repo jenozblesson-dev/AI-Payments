@@ -1,0 +1,19 @@
+{
+ "what": "Made-up notes for the stand-in of the CRM.",
+ "notes": [
+  {
+   "contact": "N001",
+   "client_id": "FW1024",
+   "date": "2027-01-04",
+   "how": "Phone",
+   "text": "Jonathan Marlow said that Quayside Marine Supplies will send 10,000 pounds this week, from the garage's account."
+  },
+  {
+   "contact": "N002",
+   "client_id": "FW1004",
+   "date": "2026-12-29",
+   "how": "Email",
+   "text": "Owen Prytherch asked if 10,000 pounds is a good amount for the start of the year. Nothing was agreed."
+  }
+ ]
+}
